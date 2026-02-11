@@ -1,15 +1,17 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from datetime import datetime
+from typing import Optional
 
-class PatientCreate(BaseModel):
+class PatientBase(BaseModel):
     name: str
     phone_number: str
-    age: int
-    village: str
+    age: Optional[int] = None
+    village: Optional[str] = None
 
-class PatientResponse(PatientCreate):
+class PatientCreate(PatientBase):
+    pass
+
+class PatientResponse(PatientBase):
     id: int
     created_at: datetime
-
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
